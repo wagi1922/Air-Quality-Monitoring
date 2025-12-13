@@ -9,9 +9,11 @@ npm install
 # and
 npm run build
 # or
-npm next build
+npx next build
 # and run
 npm start
+# or
+npx serve@latest out
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
