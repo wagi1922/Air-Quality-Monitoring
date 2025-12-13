@@ -19,7 +19,7 @@ import CircularGauge from './ui/circular-gauge';
 import LineChart from './ui/line-chart';
 
 export default function WaterLevelDashboard() {
-  const API_URL = "https://api.jalaniotkel4.my.id/ambil-data"; 
+  const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://api.jalaniotkel4.my.id";
 
   const [sensorData, setSensorData] = useState({
     suhu: 0,
@@ -39,7 +39,7 @@ export default function WaterLevelDashboard() {
 
   const fetchData = async () => {
     try {
-      const response = await axios.get(API_URL);
+      const response = await axios.get(`${API_URL}/ambil-data`);
       const result = response.data;
       console.log("Data diterima:", result);
 
@@ -53,52 +53,34 @@ export default function WaterLevelDashboard() {
           mq2_ppm: parseFloat(safeNumber(latest.mq2_ppm).toFixed(2)),
           status_jalan: latest.status_jalan || "Menunggu..."
         });
-
-        const now = new Date();
-        const oneDayAgo = new Date(now.getTime() - (24 * 60 * 60 * 1000));
-
-        let recentData = result.data.filter((item: any) => {
-          const itemTime = new Date(item.waktu);
-          return !isNaN(itemTime.getTime()) && itemTime >= oneDayAgo && itemTime <= now;
-        });
-
-        if (recentData.length === 0) {
-          recentData = result.data.slice(0, 24);
-        }
-
-        const hourlyGroups: { [key: string]: { sum: number; count: number; date: Date } } = {};
-
-        recentData.forEach((item: any) => {
-          const date = new Date(item.waktu);
-          if (isNaN(date.getTime())) return;
-
-          const key = `${date.getDate()}-${date.getMonth()}-${date.getFullYear()} ${date.getHours()}`;
-          
-          if (!hourlyGroups[key]) {
-            hourlyGroups[key] = { sum: 0, count: 0, date: date };
-          }
-
-          hourlyGroups[key].sum += safeNumber(item.mq135_ppm);
-          hourlyGroups[key].count += 1;
-        });
-
-        const aggregatedData = Object.keys(hourlyGroups)
-          .map(key => {
-            const group = hourlyGroups[key];
-            const avgLevel = group.sum / group.count;
-            const timeString = `${group.date.getHours().toString().padStart(2, '0')}:00`;
-            return {
-              time: timeString,
-              level: parseFloat(avgLevel.toFixed(2)),
-              fullDate: group.date
-            };
-          })
-          .sort((a, b) => a.fullDate.getTime() - b.fullDate.getTime());
-
-        setChartData(aggregatedData);
       }
     } catch (error) {
       console.error("Gagal mengambil data:", error);
+    }
+  };
+
+const fetchHistory = async () => {
+    try {
+      const response = await axios.get(`${API_URL}/riwayat-per-jam`);
+      const result = response.data;
+      console.log("Data History:", result);
+
+      if (result.status === "Sukses" && result.chart_data) {
+        const { labels, mq135 } = result.chart_data;
+
+        if (Array.isArray(labels) && Array.isArray(mq135)) {
+            
+           
+            const formattedData = labels.map((label: string, index: number) => ({
+                time: label,                 
+                level: safeNumber(mq135[index])
+            }));
+
+            setChartData(formattedData);
+        }
+      }
+    } catch (error) {
+      console.error("Gagal update grafik:", error);
     } finally {
       setLoading(false);
     }
@@ -106,7 +88,13 @@ export default function WaterLevelDashboard() {
 
   useEffect(() => {
     fetchData();
-    const interval = setInterval(fetchData, 3000); 
+    fetchHistory();
+
+    const interval = setInterval(() => {
+      fetchData();
+      fetchHistory();
+    }, 3000);
+
     return () => clearInterval(interval);
   }, []);
 
