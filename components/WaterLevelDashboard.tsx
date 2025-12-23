@@ -19,7 +19,7 @@ import CircularGauge from './ui/circular-gauge';
 import LineChart from './ui/line-chart';
 
 export default function WaterLevelDashboard() {
-  const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://api.jalaniotkel4.my.id";
+  const API_URL ="https://api.jalaniotkel4.my.id";
 
   const [sensorData, setSensorData] = useState({
     suhu: 0,
