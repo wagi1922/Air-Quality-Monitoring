@@ -1,38 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Air Quality Monitoring Dashboard
 
-## Getting Started
+A responsive web dashboard designed for real-time visualization of environmental sensor data. This application serves as the frontend interface for an IoT-based air quality monitoring system, fetching live metrics directly from a dedicated backend API.
 
-First, install pakage and run the development server:
+## 🚀 Key Features
 
-```bash
-npm install
-# and
-npm run build
-# or
-npx next build
-# and run
-npm start
-# or
-npx serve@latest out
-```
+- **Real-time Visualization:** Displays live environmental data including temperature, humidity, CO2/Benzene (MQ-135), and Smoke/Hydrocarbon (MQ-2) levels.
+- **Dynamic Status Indicators:** Provides clear air quality status (e.g., BAIK, SEDANG, TIDAK SEHAT) with color-coded alerts.
+- **Data Analytics:** Integrated line charts for historical trend analysis of air quality.
+- **Performance-Oriented UI:** Built with Next.js, featuring a modern glassmorphism design for optimal user experience.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🛠️ Tech Stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Frontend Framework:** [Next.js](https://nextjs.org/) (App Router)
+- **Data Fetching:** [Axios](https://axios-http.com/)
+- **Styling:** [Tailwind CSS](https://tailwindcss.com/)
+- **Icons & Components:** [Lucide React](https://lucide.dev/), Custom UI components
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## ⚙️ Installation & Setup
 
-## Learn More
+1.  **Clone the Repository:**
 
-To learn more about Next.js, take a look at the following resources:
+    ```bash
+    git clone https://github.com/wagi1922/Air-Quality-Monitoring.git
+    cd Air-Quality-Monitoring
+    ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+2.  **Install Dependencies:**
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+    ```bash
+    npm install
+    ```
 
-## Deploy on Vercel
+3.  **Run Development Server:**
+    ```bash
+    npm run dev
+    ```
+    Open [http://localhost:3000](http://localhost:3000) to view the dashboard.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 📡 API Integration Note
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This dashboard is configured to consume data from a specific IoT backend service.
+
+- **API Endpoint:** The backend URL is hardcoded in `src/app/page.tsx` as `https://api.jalaniotkel4.my.id`.
+- **Deployment Note:** As this project was developed for a specific lifecycle/event, the API endpoint is statically defined within the source code. If you intend to redeploy this dashboard for a different backend, please locate the `API_URL` constant in the source files and update it accordingly.
+
+---
+
+_This dashboard serves as the visualization layer for the IoT Monitoring System._
